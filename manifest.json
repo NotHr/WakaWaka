@@ -1,0 +1,34 @@
+{
+  "description": "Tracks your time spent on web browser.",
+  "manifest_version": 3,
+  "name": "WakaWaka",
+  "version": "1.0",
+  "homepage_url": "https://github.com/NotHr/WakaWaka",
+  "icons": {
+    "48": "icons/clock-48.png"
+  },
+  "background": {
+    "scripts": ["wakawaka.js"]
+  },
+  "permissions": ["tabs", "unlimitedStorage", "idle", "storage"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "harshith@nothr.in",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "action": {
+    "default_icon": "icons/clock-32.png",
+    "theme_icons": [
+      {
+        "light": "icons/clock-32-light.png",
+        "dark": "icons/clock-32.png",
+        "size": 32
+      }
+    ],
+    "default_title": "WakaWaka",
+    "default_popup": "popup/stats.html"
+  }
+}
