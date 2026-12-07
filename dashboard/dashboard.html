@@ -1,0 +1,132 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WakaWaka — Dashboard</title>
+  <link rel="icon" href="../icons/icon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="../icons/icon.svg" alt=""> WakaWaka</div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-view="overview" aria-selected="true">Overview</button>
+      <button role="tab" data-view="blocking">Blocking</button>
+      <button role="tab" data-view="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section id="view-overview" class="view">
+      <div class="filters">
+        <div class="seg" id="range">
+          <button data-range="today" aria-pressed="true">Today</button>
+          <button data-range="yesterday">Yesterday</button>
+          <button data-range="7">7 days</button>
+          <button data-range="30">30 days</button>
+        </div>
+        <span class="muted" id="range-label"></span>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="chart-title">Time by hour</h2>
+          <div class="legend"><span><i class="w"></i>Distracting</span><span><i class="p"></i>Everything else</span></div>
+        </div>
+        <div class="chart" id="chart"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head"><h2>Where the time went</h2></div>
+          <div class="bars" id="categories"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Biggest time sinks</h2><span class="muted">distracting sites only</span></div>
+          <div class="bars" id="sinks"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>All sites</h2><span class="muted">change a site's category to fix what counts as wasted</span></div>
+        <table class="sites">
+          <thead><tr><th>Site</th><th>Category</th><th class="r">Time</th><th class="share">Share</th><th></th></tr></thead>
+          <tbody id="sites"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BLOCKING -->
+    <section id="view-blocking" class="view" hidden>
+      <div class="card" id="focus-card"></div>
+
+      <div class="card">
+        <div class="card-head"><h2>Add a rule</h2></div>
+        <form id="rule-form" class="rule-form">
+          <label>Site <input name="domain" placeholder="youtube.com" required></label>
+          <label>Rule
+            <select name="type">
+              <option value="limit">Daily time limit</option>
+              <option value="block">Block completely</option>
+            </select>
+          </label>
+          <label class="limit-only">Minutes per day <input name="limitMinutes" type="number" min="1" value="30"></label>
+          <label class="check"><input type="checkbox" name="useSchedule"> Only during certain hours</label>
+          <div class="schedule" hidden>
+            <div class="days" id="days"></div>
+            <label>From <input type="time" name="start" value="09:00"></label>
+            <label>To <input type="time" name="end" value="17:00"></label>
+          </div>
+          <button class="primary" type="submit">Add rule</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Rules</h2></div>
+        <div id="rules"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="view" hidden>
+      <div class="card settings">
+        <h2>Tracking</h2>
+        <label>Stop counting after <input type="number" min="15" id="idle" class="small"> seconds without mouse/keyboard activity</label>
+        <label class="check"><input type="checkbox" id="audible"> Keep counting while idle if the tab is playing audio (videos, streams)</label>
+        <label>Never track these sites (one per line)
+          <textarea id="excluded" rows="3" placeholder="mail.google.com"></textarea>
+        </label>
+      </div>
+      <div class="card settings">
+        <h2>What counts as wasted time</h2>
+        <p class="muted">Time on these categories counts as "distracting" and is blocked during focus mode.</p>
+        <div class="cats" id="distracting"></div>
+      </div>
+      <div class="card settings">
+        <h2>Blocked page</h2>
+        <label>"Let me in" grants <input type="number" min="1" id="snooze" class="small"> minutes, after waiting <input type="number" min="0" id="snooze-delay" class="small"> seconds</label>
+      </div>
+      <div class="card settings">
+        <h2>Data</h2>
+        <p class="muted">Everything stays in this browser. Nothing is sent anywhere.</p>
+        <div class="row">
+          <button id="export">Export JSON</button>
+          <label class="button">Import JSON<input type="file" id="import" accept="application/json" hidden></label>
+          <button id="clear" class="danger">Delete all tracked time</button>
+        </div>
+      </div>
+      <p class="muted" id="saved" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script src="../common.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

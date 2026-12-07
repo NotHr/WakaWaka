@@ -1,34 +1,33 @@
 {
-  "description": "Tracks your time spent on web browser.",
   "manifest_version": 3,
   "name": "WakaWaka",
   "version": "1.0",
+  "description": "Tracks where your browsing time goes, shows how much of it is wasted, and blocks distracting sites.",
   "homepage_url": "https://github.com/NotHr/WakaWaka",
   "icons": {
-    "48": "icons/clock-48.png"
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
   },
   "background": {
-    "scripts": ["wakawaka.js"]
+    "scripts": ["common.js", "background.js"]
   },
-  "permissions": ["tabs", "unlimitedStorage", "idle", "storage"],
+  "permissions": ["tabs", "storage", "unlimitedStorage", "idle", "alarms", "webNavigation"],
   "browser_specific_settings": {
     "gecko": {
       "id": "harshith@nothr.in",
+      "strict_min_version": "142.0",
       "data_collection_permissions": {
         "required": ["none"]
       }
     }
   },
   "action": {
-    "default_icon": "icons/clock-32.png",
-    "theme_icons": [
-      {
-        "light": "icons/clock-32-light.png",
-        "dark": "icons/clock-32.png",
-        "size": 32
-      }
-    ],
+    "default_icon": "icons/icon.svg",
     "default_title": "WakaWaka",
-    "default_popup": "popup/stats.html"
+    "default_popup": "popup/popup.html"
+  },
+  "options_ui": {
+    "page": "dashboard/dashboard.html#settings",
+    "open_in_tab": true
   }
 }

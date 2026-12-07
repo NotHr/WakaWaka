@@ -1,0 +1,105 @@
+body { min-height: 100vh; }
+.top {
+  display: flex; align-items: center; gap: 24px;
+  padding: 14px 28px; background: var(--surface); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 2;
+}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
+.brand img { width: 22px; height: 22px; }
+.tabs { display: flex; gap: 4px; }
+.tabs button { border: none; background: none; padding: 6px 12px; color: var(--text-2); }
+.tabs button[aria-selected="true"] { color: var(--text); background: var(--track); }
+
+main { max-width: 1080px; margin: 0 auto; padding: 24px 28px 60px; }
+.view { display: grid; gap: 16px; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+
+.filters { display: flex; align-items: center; gap: 14px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: none; border-radius: 0; padding: 6px 14px; background: none; color: var(--text-2); }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--track); color: var(--text); }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stat .label { color: var(--text-2); font-size: 13px; }
+.stat .value { font-size: 28px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.stat .sub { color: var(--text-2); font-size: 12px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stat.waste .value::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+  background: var(--waste); margin-right: 8px; vertical-align: 4px;
+}
+
+/* Stacked column chart */
+.chart { position: relative; display: grid; grid-template-columns: 44px 1fr; }
+.y-axis { position: relative; font-size: 11px; color: var(--text-2); }
+.y-axis span { position: absolute; right: 8px; transform: translateY(50%); }
+.plot { position: relative; border-bottom: 1px solid var(--border); }
+.gridline { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--border); }
+.cols { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2px; }
+.col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-width: 0; cursor: default; }
+.col .seg-w, .col .seg-p { width: 100%; max-width: 28px; margin: 0 auto; }
+.col .seg-w { background: var(--waste); }
+.col .seg-p { background: var(--accent); }
+.col > :first-child { border-radius: 4px 4px 0 0; }
+.col:hover { background: color-mix(in srgb, var(--text) 5%, transparent); border-radius: 4px; }
+.x-axis { grid-column: 2; display: flex; gap: 2px; font-size: 11px; color: var(--text-2); margin-top: 6px; }
+.x-axis span { flex: 1; text-align: center; min-width: 0; overflow: hidden; white-space: nowrap; }
+
+.tooltip {
+  position: fixed; pointer-events: none; z-index: 10;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.12); min-width: 140px;
+}
+.tooltip .t { font-weight: 600; margin-bottom: 4px; }
+.tooltip .r { display: flex; justify-content: space-between; gap: 12px; }
+.tooltip i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+table.sites { width: 100%; border-collapse: collapse; }
+.sites th { text-align: left; font-weight: 500; color: var(--text-2); font-size: 12px; padding: 0 8px 8px; }
+.sites td { padding: 7px 8px; border-top: 1px solid var(--border); vertical-align: middle; }
+.sites .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sites .share { width: 22%; }
+.sites td.site { display: flex; gap: 8px; align-items: center; }
+.sites select { padding: 3px 6px; }
+.sites .acts { text-align: right; white-space: nowrap; }
+.sites .acts button { padding: 3px 8px; font-size: 12px; }
+
+.rule-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.rule-form label { display: grid; gap: 4px; font-size: 12px; color: var(--text-2); }
+.rule-form label.check { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); padding-bottom: 7px; }
+.schedule { display: flex; gap: 12px; align-items: flex-end; flex-basis: 100%; }
+.days { display: flex; gap: 4px; padding-bottom: 2px; }
+.days button { padding: 5px 9px; font-size: 12px; }
+.days button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.rule { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.rule:first-child { border-top: none; }
+.rule .what { flex: 1; min-width: 0; }
+.rule .what strong { margin-right: 8px; }
+.rule .usage { width: 160px; }
+.rule.disabled .what { opacity: .5; }
+.danger { color: var(--danger); }
+button.danger:hover { border-color: var(--danger); }
+
+#focus-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+.settings { display: grid; gap: 10px; }
+.settings label { display: grid; gap: 4px; }
+.settings label.check { display: flex; gap: 8px; align-items: center; }
+.settings input.small { width: 80px; display: inline-block; margin: 0 4px; }
+.settings label:has(input.small) { display: block; }
+.settings textarea { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; }
+.cats { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.cats label { display: flex; gap: 6px; align-items: center; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+label.button { display: inline-block; border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; cursor: pointer; background: var(--surface); }
+
+.empty { color: var(--text-2); padding: 20px 0; text-align: center; }
+
+@media (max-width: 800px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .grid2 { grid-template-columns: 1fr; }
+  .sites .share { display: none; }
+}

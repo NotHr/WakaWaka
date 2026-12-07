@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Today</h1>
+    <button class="link" id="open-dashboard">Dashboard →</button>
+  </header>
+
+  <section class="totals">
+    <div>
+      <div class="big num" id="total">–</div>
+      <div class="muted">total browsing</div>
+    </div>
+    <div>
+      <div class="big num waste-text" id="wasted">–</div>
+      <div class="muted" id="wasted-label">on distractions</div>
+    </div>
+  </section>
+  <div class="split" id="split" aria-hidden="true"><div class="w"></div><div class="p"></div></div>
+
+  <section id="current" class="card current" hidden>
+    <div class="row">
+      <span id="cur-icon"></span>
+      <strong id="cur-domain"></strong>
+      <span class="pill" id="cur-cat"></span>
+    </div>
+    <div class="muted" id="cur-time"></div>
+    <div class="actions">
+      <button id="cur-block" class="warn">Block site</button>
+      <select id="cur-limit" title="Daily limit">
+        <option value="">Set daily limit…</option>
+        <option value="5">5 min / day</option>
+        <option value="15">15 min / day</option>
+        <option value="30">30 min / day</option>
+        <option value="60">1 hour / day</option>
+        <option value="120">2 hours / day</option>
+      </select>
+    </div>
+  </section>
+
+  <section>
+    <h2>Top sites</h2>
+    <div class="bars" id="top"></div>
+  </section>
+
+  <section class="focus card" id="focus"></section>
+
+  <script src="../common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

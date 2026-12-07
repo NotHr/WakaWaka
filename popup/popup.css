@@ -1,0 +1,19 @@
+body { width: 340px; padding: 14px; display: grid; gap: 14px; }
+header { display: flex; justify-content: space-between; align-items: baseline; }
+header h1 { font-size: 16px; }
+.totals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.big { font-size: 24px; font-weight: 650; }
+.waste-text { color: var(--text); }
+.split { display: flex; height: 8px; gap: 2px; margin-top: -6px; }
+.split div { border-radius: 4px; min-width: 0; }
+.split .w { background: var(--waste); }
+.split .p { background: var(--accent); }
+section h2 { margin-bottom: 8px; }
+.current { display: grid; gap: 8px; padding: 12px; }
+#cur-icon { display: flex; }
+.current .row { display: flex; gap: 8px; align-items: center; }
+.current .row strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.actions { display: flex; gap: 8px; }
+.actions select { flex: 1; }
+.focus { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px; }
+.focus select { width: auto; }
