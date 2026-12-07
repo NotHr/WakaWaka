@@ -39,3 +39,7 @@ Requires Firefox 142+.
 | `blocked/` | page shown in place of a blocked site |
 
 Storage: `d:YYYY-MM-DD → { domain: { t: seconds, h: { hour: seconds } } }`, plus `settings`, `rules`, and `favicons`.
+
+## License
+
+[GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).
