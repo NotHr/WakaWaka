@@ -2,6 +2,8 @@
 
 A Firefox extension that tracks where your browsing time goes (like WakaTime, but for websites), shows how much of it went to distractions, and blocks sites when you ask it to.
 
+**[Add to Firefox](https://addons.mozilla.org/en-US/firefox/addon/wakawaka/)**
+
 ## Features
 
 - **Time tracking**: counts time on the active tab only while Firefox is focused and you're not idle. If a tab is playing audio (e.g. a YouTube video), it keeps counting while you're idle. Time is split by hour and by day.
@@ -15,7 +17,11 @@ A Firefox extension that tracks where your browsing time goes (like WakaTime, bu
   - the blocked page has a "let me in for 5 min" button that unlocks after a short wait, so impulse visits get a pause first. It isn't offered during focus mode.
 - **Private**: all data stays in `browser.storage.local`. Settings can export it to JSON and import it again.
 
-## Run it
+## Install
+
+Get it from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/wakawaka/). Requires Firefox 142+.
+
+## Run from source
 
 ```sh
 # temporary install
@@ -25,8 +31,6 @@ about:debugging#/runtime/this-firefox → "Load Temporary Add-on…" → pick ma
 web-ext run
 web-ext lint
 ```
-
-Requires Firefox 142+.
 
 ## Layout
 
